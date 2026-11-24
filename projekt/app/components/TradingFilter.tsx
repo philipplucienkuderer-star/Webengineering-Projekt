@@ -110,7 +110,8 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
               id="enddatum"
               name="enddatum"
               type="date"
-              lang="de-DE"
+              required
+              lang="de-DE" 
             />
           </div>
 
@@ -129,10 +130,15 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
             <select id="asset" name="asset" defaultValue="ETH/USD">
               <option value="BTC/USD">BTC/USD</option>
               <option value="ETH/USD">ETH/USD</option>
+              <option value="XRP/USD">XRP/USD</option>
+              <option value="SOL/USD">SOL/USD</option>
+
             </select>
           </div>
 
-          <button id="filter-anwenden" type="submit">
+          <button id="filter-anwenden"
+                  className="button button--primary"
+                  type="submit">
             Anwenden
           </button>
         </form>

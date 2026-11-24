@@ -3,14 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-type Category = 'alle' | 'krypto' | 'aktien' | 'devisen';
+type Category = 'alle' | 'krypto' | 'devisen';
 
 const FILTER_STORAGE_KEY = 'market-overview-filter';
 
 const filters: { value: Category; label: string }[] = [
   { value: 'alle', label: 'Alle' },
   { value: 'krypto', label: 'Krypto' },
-  { value: 'aktien', label: 'Aktien' },
   { value: 'devisen', label: 'Devisen' },
 ];
 
@@ -36,19 +35,20 @@ const markets: {
     linkLabel: 'Kursdaten ETH/USD',
   },
   {
-    name: 'Apple',
-    category: 'aktien',
-    badge: 'Aktie',
-    description: 'US-Technologiekonzern, gelistet an der NASDAQ.',
-    linkLabel: 'Kursdaten AAPL',
+    name: 'XRP',
+    category: 'krypto',
+    badge: 'Krypto',
+    description:
+      'Kryptowährung des XRP Ledger, das auf schnelle grenzüberschreitende Zahlungen ausgelegt ist.',
+    linkLabel: 'Kursdaten XRP/USD',
   },
   {
-    name: 'Tesla',
-    category: 'aktien',
-    badge: 'Aktie',
+    name: 'Solana',
+    category: 'krypto',
+    badge: 'Krypto',
     description:
-      'US Autounternehmen neuerdings angeblich auch flugzeughersteller',
-    linkLabel: 'Kursdaten TSLA',
+      'Blockchain-Netzwerk für schnelle Transaktionen und Smart Contracts.',
+    linkLabel: 'Kursdaten SOL/USD',
   },
   {
     name: 'Euro / US-Dollar',
@@ -130,7 +130,7 @@ export default function MarketOverview() {
           <button
             key={filter.value}
             type="button"
-            className="filter-chip"
+            className="button button--filter"
             aria-pressed={state.activeFilter === filter.value}
             onClick={() => {
               setState((currentState) => ({

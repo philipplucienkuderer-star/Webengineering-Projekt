@@ -2,6 +2,8 @@ const SYMBOLE : Record<string, string> =
 {
     "BTC/USD": "BTCUSDT",
     "ETH/USD": "ETHUSDT",
+    "XRP/USD": "XRPUSDT",
+    "SOL/USD": "SOLUSDT",
 };
 
 const KERZEN_MS : Record<string, number> = 

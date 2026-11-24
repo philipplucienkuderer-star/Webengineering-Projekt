@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 
 export default function TradingDataPage() {
   return (
-    <main className="page-content download-page">
+    <main className="page-content download-page" aria-labelledby="filter-titel">
       <header className="download-hero">
-        <h1>Tradingdaten herrunterladen</h1>
+        <h1>Tradingdaten herunterladen</h1>
         <p>
           Wähle einen Markt, einen Zeitraum und die gewünschte Kerzengröße aus.
           Anschließend kannst du die Daten als CSV-Datei herunterladen.

@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@mui/material';
 import { useEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
