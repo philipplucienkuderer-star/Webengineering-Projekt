@@ -1,19 +1,70 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useRef, useState, useSyncExternalStore } from "react";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { DateField } from "@mui/x-date-pickers/DateField";
+import { de } from "date-fns/locale/de";
+import { format } from "date-fns";
 
 const INITIAL_RESULT = "Hier werden später Kursdaten angezeigt.";
 
+function toIsoDate(date: Date | null): string {
+  return date ? format(date, "yyyy-MM-dd") : "";
+}
+
+// Gibt an, ob die Komponente gerade im Browser läuft (true) oder auf dem Server
+// vorgerendert wird (false). Grund: MUIs DateField ruft intern `new Date()` auf.
+// Durch `cacheComponents` würde dieses Datum sonst beim Build eingefroren werden,
+// deshalb zeigen wir die Datumsfelder erst im Browser an.
+const subscribeNoop = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+}
+
+// Zählt, wie viele Ziffern im Jahr-Abschnitt hintereinander getippt wurden.
+// Ab 4 Ziffern werden weitere ignoriert, statt dass MUI das Jahr neu beginnt.
+let yearDigitsTyped = 0;
+
+function resetYearCounter() {
+  yearDigitsTyped = 0;
+}
+
+function handleDateKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+  const target = event.target as HTMLElement;
+  const isYearSection =
+    target.getAttribute("role") === "spinbutton" &&
+    target.getAttribute("aria-valuemax") === "9999";
+
+  if (!isYearSection || !/^\d$/.test(event.key)) {
+    resetYearCounter();
+    return;
+  }
+
+  if (yearDigitsTyped >= 4) {
+    event.preventDefault();
+    return;
+  }
+  yearDigitsTyped += 1;
+}
+
 export default function TradingFilter() {
+  const isClient = useIsClient();
   const formRef = useRef<HTMLFormElement>(null);
   const [result, setResult] = useState(INITIAL_RESULT);
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
 
-  function updateResult() {
+  function recomputeResult(startValue: Date | null, endValue: Date | null) {
     if (!formRef.current) return;
 
     const formData = new FormData(formRef.current);
-    const start = String(formData.get("startdatum") || "");
-    const end = String(formData.get("enddatum") || "");
+    const start = toIsoDate(startValue);
+    const end = toIsoDate(endValue);
     const candleSize = String(formData.get("kerzengroesse") || "");
 
     if (start && end && start > end) {
@@ -26,13 +77,17 @@ export default function TradingFilter() {
     );
   }
 
+  function updateResult() {
+    recomputeResult(startDate, endDate);
+  }
+
 async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
 
   const formData = new FormData(event.currentTarget);
 
-  const start = String(formData.get('startdatum') || '');
-  const end = String(formData.get('enddatum') || '');
+  const start = toIsoDate(startDate);
+  const end = toIsoDate(endDate);
   const candleSize = String(formData.get('kerzengroesse') || '');
   const asset = String(formData.get('asset') || '');
 
@@ -94,26 +149,49 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
           onChange={updateResult}
           onSubmit={handleSubmit}
         >
-          <div className="filter-field">
-            <label htmlFor="startdatum">Startdatum</label>
-            <input
-              id="startdatum"
-              name="startdatum"
-              type="date"
-              lang="de-DE"
-            />
-          </div>
+          <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={de}>
+            <div className="filter-field">
+              <label htmlFor="startdatum">Startdatum</label>
+              {isClient ? (
+                <DateField
+                  id="startdatum"
+                  format="dd.MM.yyyy"
+                  onKeyDown={handleDateKeyDown}
+                  onFocus={resetYearCounter}
+                  onMouseDown={resetYearCounter}
+                  fullWidth
+                  value={startDate}
+                  onChange={(newValue) => {
+                    setStartDate(newValue);
+                    recomputeResult(newValue, endDate);
+                  }}
+                />
+              ) : (
+                <input id="startdatum" disabled placeholder="TT.MM.JJJJ" />
+              )}
+            </div>
 
-          <div className="filter-field">
-            <label htmlFor="enddatum">Enddatum</label>
-            <input
-              id="enddatum"
-              name="enddatum"
-              type="date"
-              required
-              lang="de-DE" 
-            />
-          </div>
+            <div className="filter-field">
+              <label htmlFor="enddatum">Enddatum</label>
+              {isClient ? (
+                <DateField
+                  id="enddatum"
+                  format="dd.MM.yyyy"
+                  onKeyDown={handleDateKeyDown}
+                  onFocus={resetYearCounter}
+                  onMouseDown={resetYearCounter}
+                  fullWidth
+                  value={endDate}
+                  onChange={(newValue) => {
+                    setEndDate(newValue);
+                    recomputeResult(startDate, newValue);
+                  }}
+                />
+              ) : (
+                <input id="enddatum" disabled placeholder="TT.MM.JJJJ" />
+              )}
+            </div>
+          </LocalizationProvider>
 
           <div className="filter-field">
             <label htmlFor="kerzengroesse">Kerzengröße</label>
