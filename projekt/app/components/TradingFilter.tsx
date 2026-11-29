@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, MouseEvent, useRef, useState } from "react";
 
 const INITIAL_RESULT = "Hier werden später Kursdaten angezeigt.";
 
@@ -24,6 +24,16 @@ export default function TradingFilter({ initialAsset }: TradingFilterProps) {
     initialAsset && SUPPORTED_ASSETS.has(initialAsset)
       ? initialAsset
       : "ETH/USD";
+
+  function openNativeDatePicker(event: MouseEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+
+    try {
+      input.showPicker();
+    } catch {
+      input.focus();
+    }
+  }
 
   function updateResult() {
     if (!formRef.current) return;
@@ -120,6 +130,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
               required
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
+              onClick={openNativeDatePicker}
               lang="de-DE"
             />
           </div>
@@ -134,6 +145,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
               min={startDate || undefined}
               value={endDate}
               onChange={(event) => setEndDate(event.target.value)}
+              onClick={openNativeDatePicker}
               lang="de-DE"
             />
           </div>
