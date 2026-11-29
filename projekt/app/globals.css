@@ -170,7 +170,7 @@ footer {
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--surface);
-  box-shadow: 0 0.5rem 1.5rem egb(23 32 51 / 8%);
+  box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 8%);
 }
 
 .filter-field {

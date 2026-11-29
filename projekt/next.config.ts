@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     useTypeScriptCli: false,
+    agentUpgrade: "security",
   },
 };
 

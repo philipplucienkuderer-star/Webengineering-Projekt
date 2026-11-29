@@ -15,6 +15,12 @@ const KERZEN_MS : Record<string, number> =
 };
 
 const MAX_KERZEN = 50_000;
+const BINANCE_HOSTS = [
+    "https://api.binance.com",
+    "https://api1.binance.com",
+    "https://api2.binance.com",
+    "https://api3.binance.com",
+];
 
 type Kline = [number, string, string, string, string, string, ...unknown[]]
 
@@ -43,9 +49,24 @@ export async function GET(request: Request)
     let von = start
 
     while (von <= ende) {
-        const url = `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${kerzengroesse}&startTime=${von}&endTime=${ende}&limit=1000`
-        const antwort = await fetch(url);
-        if (!antwort.ok) {
+        let antwort: Response | undefined;
+
+        for (const host of BINANCE_HOSTS) {
+            const url = `${host}/api/v3/klines?symbol=${symbol}&interval=${kerzengroesse}&startTime=${von}&endTime=${ende}&limit=1000`;
+            try {
+                const kandidatenAntwort = await fetch(url, {
+                    signal: AbortSignal.timeout(15_000),
+                });
+                if (kandidatenAntwort.ok) {
+                    antwort = kandidatenAntwort;
+                    break;
+                }
+            } catch {
+                // Try the next Binance API host.
+            }
+        }
+
+        if (!antwort) {
             return new Response("Datenquelle nicht erreichbar.", { status: 502});
         }
         const kerzen: Kline[] = await antwort.json();
