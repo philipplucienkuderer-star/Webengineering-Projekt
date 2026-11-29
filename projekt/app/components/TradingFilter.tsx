@@ -1,12 +1,37 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, MouseEvent, useRef, useState } from "react";
 
 const INITIAL_RESULT = "Hier werden später Kursdaten angezeigt.";
 
-export default function TradingFilter() {
+const SUPPORTED_ASSETS = new Set([
+  "BTC/USD",
+  "ETH/USD",
+  "XRP/USD",
+  "SOL/USD",
+]);
+
+type TradingFilterProps = {
+  initialAsset?: string;
+};
+
+export default function TradingFilter({ initialAsset }: TradingFilterProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [result, setResult] = useState(INITIAL_RESULT);
+  const selectedAsset =
+    initialAsset && SUPPORTED_ASSETS.has(initialAsset)
+      ? initialAsset
+      : "ETH/USD";
+
+  function openNativeDatePicker(event: MouseEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+
+    try {
+      input.showPicker();
+    } catch {
+      input.focus();
+    }
+  }
 
   function updateResult() {
     if (!formRef.current) return;
@@ -101,6 +126,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
               name="startdatum"
               type="date"
               lang="de-DE"
+              onClick={openNativeDatePicker}
             />
           </div>
 
@@ -111,7 +137,8 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
               name="enddatum"
               type="date"
               required
-              lang="de-DE" 
+              lang="de-DE"
+              onClick={openNativeDatePicker}
             />
           </div>
 
@@ -127,7 +154,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
           <div className="filter-field">
             <label htmlFor="asset">Asset</label>
-            <select id="asset" name="asset" defaultValue="ETH/USD">
+            <select id="asset" name="asset" defaultValue={selectedAsset}>
               <option value="BTC/USD">BTC/USD</option>
               <option value="ETH/USD">ETH/USD</option>
               <option value="XRP/USD">XRP/USD</option>

@@ -164,7 +164,7 @@ footer {
 
 .filter-form {
   display: grid;
-  grid-template-columns: repeat(2, 16rgb);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   padding: 2rem;
   border: 1px solid var(--border);
@@ -199,6 +199,17 @@ footer {
 .filter-field select:focus {
   outline: 3px solid rgb(36 84 166 / 20%);
   border-color: var(--accent);
+}
+
+.filter-field input[type='date'] {
+  cursor: pointer;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+.filter-field input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
 }
 
 #filter-anwenden {

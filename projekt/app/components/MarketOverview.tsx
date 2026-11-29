@@ -6,6 +6,12 @@ import { useEffect, useState } from 'react';
 type Category = 'alle' | 'krypto' | 'devisen';
 
 const FILTER_STORAGE_KEY = 'market-overview-filter';
+const SUPPORTED_ASSETS = new Set([
+  'BTC/USD',
+  'ETH/USD',
+  'XRP/USD',
+  'SOL/USD',
+]);
 
 const filters: { value: Category; label: string }[] = [
   { value: 'alle', label: 'Alle' },
@@ -19,6 +25,7 @@ const markets: {
   badge: string;
   description: string;
   linkLabel: string;
+  asset?: string;
 }[] = [
   {
     name: 'Bitcoin',
@@ -26,6 +33,7 @@ const markets: {
     badge: 'Krypto',
     description: 'Größte Kryptowährung nach Marktkapitalisierung.',
     linkLabel: 'Kursdaten BTC/USD',
+    asset: 'BTC/USD',
   },
   {
     name: 'Ethereum',
@@ -33,6 +41,7 @@ const markets: {
     badge: 'Krypto',
     description: 'Plattform für Smart Contracts und zweitgrößte Kryptowährung.',
     linkLabel: 'Kursdaten ETH/USD',
+    asset: 'ETH/USD',
   },
   {
     name: 'XRP',
@@ -41,6 +50,7 @@ const markets: {
     description:
       'Kryptowährung des XRP Ledger, das auf schnelle grenzüberschreitende Zahlungen ausgelegt ist.',
     linkLabel: 'Kursdaten XRP/USD',
+    asset: 'XRP/USD',
   },
   {
     name: 'Solana',
@@ -49,21 +59,9 @@ const markets: {
     description:
       'Blockchain-Netzwerk für schnelle Transaktionen und Smart Contracts.',
     linkLabel: 'Kursdaten SOL/USD',
+    asset: 'SOL/USD',
   },
-  {
-    name: 'Euro / US-Dollar',
-    category: 'devisen',
-    badge: 'Devisen',
-    description: 'Das meistgehandelte Währungspaar der Welt.',
-    linkLabel: 'Kursdaten EUR/USD',
-  },
-  {
-    name: 'Pfund / US-Dollar',
-    category: 'devisen',
-    badge: 'Devisen',
-    description: 'Britisches Pfund gegen US-Dollar.',
-    linkLabel: 'Kursdaten GBP/USD',
-  },
+
 ];
 
 type ViewState = {
@@ -164,7 +162,11 @@ export default function MarketOverview() {
             <p>{market.description}</p>
             <Link
               className="markt-karte__link"
-              href="/tradingdaten">
+              href={
+                market.asset && SUPPORTED_ASSETS.has(market.asset)
+                  ? `/tradingdaten?asset=${encodeURIComponent(market.asset)}`
+                  : '/tradingdaten'
+              }>
               {market.linkLabel}
             </Link>
           </li>
