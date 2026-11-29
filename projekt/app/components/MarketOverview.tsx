@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-type Category = 'alle' | 'krypto' | 'devisen';
+type Category = 'alle' | 'bekannt';
+type MarketCategory = 'bekannt' | 'krypto';
 
 const FILTER_STORAGE_KEY = 'market-overview-filter';
 const SUPPORTED_ASSETS = new Set([
@@ -15,13 +16,12 @@ const SUPPORTED_ASSETS = new Set([
 
 const filters: { value: Category; label: string }[] = [
   { value: 'alle', label: 'Alle' },
-  { value: 'krypto', label: 'Krypto' },
-  { value: 'devisen', label: 'Devisen' },
+  { value: 'bekannt', label: 'Bekannt' },
 ];
 
 const markets: {
   name: string;
-  category: Exclude<Category, 'alle'>;
+  category: MarketCategory;
   badge: string;
   description: string;
   linkLabel: string;
@@ -29,16 +29,16 @@ const markets: {
 }[] = [
   {
     name: 'Bitcoin',
-    category: 'krypto',
-    badge: 'Krypto',
+    category: 'bekannt',
+    badge: 'Bekannt',
     description: 'Größte Kryptowährung nach Marktkapitalisierung.',
     linkLabel: 'Kursdaten BTC/USD',
     asset: 'BTC/USD',
   },
   {
     name: 'Ethereum',
-    category: 'krypto',
-    badge: 'Krypto',
+    category: 'bekannt',
+    badge: 'Bekannt',
     description: 'Plattform für Smart Contracts und zweitgrößte Kryptowährung.',
     linkLabel: 'Kursdaten ETH/USD',
     asset: 'ETH/USD',
@@ -61,7 +61,6 @@ const markets: {
     linkLabel: 'Kursdaten SOL/USD',
     asset: 'SOL/USD',
   },
-
 ];
 
 type ViewState = {
