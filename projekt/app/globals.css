@@ -1,0 +1,316 @@
+:root {
+  color-scheme: light;
+  --page-bg: #f5f7fb;
+  --text: #172033;
+  --muted-text: #5d677a;
+  --surface: #ffffff;
+  --border: #dce1ea;
+  --field-border: #c8cfdb;
+  --accent: #2454a6;
+  --accent-hover: #193d7b;
+  --soft-surface: #eef4ff;
+  --badge-surface: #e8efff;
+  --badge-text: #2454a6;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page-bg: #10141c;
+  --text: #e7edf7;
+  --muted-text: #aab5c5;
+  --surface: #1a2230;
+  --border: #334155;
+  --field-border: #516175;
+  --accent: #5b9bff;
+  --accent-hover: #82b1ff;
+  --soft-surface: #1d2b40;
+  --badge-surface: #263a55;
+  --badge-text: #b7d5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--page-bg);
+}
+
+.page-content {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: 3.5rem 0 5rem;
+}
+
+.page-content h1 {
+  max-width: 46rem;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.market-section {
+  margin-top: 4rem;
+}
+
+.market-section h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.markt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 5fr));
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.markt-karte {
+  display: flex;
+  flex-direction: column;
+  min-height: 12rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 8%);
+}
+
+.markt-karte__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.markt-karte h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.markt-karte__badge {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--badge-surface);
+  color: var(--badge-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.markt-karte p {
+  margin: 1rem 0;
+  color: var(--muted-text);
+  line-height: 1.5;
+}
+
+.markt-karte__link {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.markt-karte__link:hover {
+  text-decoration: underline;
+}
+
+footer {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  color: var(--muted-text);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 40rem) {
+  .page-content {
+    padding-top: 2.5rem;
+  }
+
+  .market-section {
+    margin-top: 3rem;
+  }
+}
+
+.download-page {
+  max-width: 62rem;
+}
+
+.download-hero {
+  max-width: 44rem;
+}
+
+.download-hero h1 {
+  margin: 0 0 1rem;
+}
+
+.download-hero > p:last-child {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.filter-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 8%);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-field label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.filter-field input,
+.filter-field select {
+  min-height: 3rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--field-border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  outline: 3px solid rgb(36 84 166 / 20%);
+  border-color: var(--accent);
+}
+
+.filter-field input[type='date'] {
+  cursor: pointer;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+.filter-field input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+}
+
+#filter-anwenden {
+  grid-column: 1 / -1;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+#filter-anwenden:hover {
+  background: var(--accent-hover);
+}
+
+#filter-anwenden:focus-visible {
+  outline: 3px solid rgb(36 84 166 / 35%);
+  outline-offset: 2px;
+}
+
+.kursdaten {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 1rem;
+  background: var(--soft-surface);
+  color: var(--text);
+}
+
+.filter-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(36 84 166 / 30%);
+  outline-offset: 3px;
+}
+
+.button--primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button--filter {
+  border-color: var(--field-border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button--filter[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button--nav {
+  background: transparent;
+  color: #00b6fe;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 1rem;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
