@@ -1,41 +1,34 @@
-/* Alles an einer Stelle einstellbar – ab Termin 3 füllt ihr das hier aus. */
 :root {
   --radius: 12px;
   --abstand: 1rem;
 }
 
-:root[data-theme="light"] {
+:root[data-theme='light'] {
   --main: #f8fafc;
   --secondary: #e2e8f0;
   --surface: #ffffff;
   --accent: #0d9488;
-
   --bg: #ffffff;
   --flaeche: #f1f5f9;
-
   --text: #0f172a;
   --text-muted: #475569;
   --border: #cbd5e1;
   --grid: #e2e8f0;
-
   --toggle-bg: #131e30;
   --toggle-fg: #e2e8f0;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   --main: #0b1220;
   --secondary: #131e30;
   --surface: #1b2940;
   --accent: #2dd4bf;
-
   --bg: #0f172a;
   --flaeche: #111827;
-
   --text: #e2e8f0;
   --text-muted: #94a3b8;
   --border: #2a3a52;
   --grid: #1e2d43;
-
   --toggle-bg: #e2e8f0;
   --toggle-fg: #0f172a;
 }
@@ -44,8 +37,16 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: system-ui, "Segoe UI", sans-serif;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  font-family: system-ui, 'Segoe UI', sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--text);
@@ -60,9 +61,11 @@ header {
 }
 
 main {
+  width: 100%;
   max-width: 65ch;
   margin-inline: auto;
   padding: var(--abstand);
+  flex: 1;
 }
 
 nav {
@@ -131,15 +134,10 @@ a:hover {
   outline: 0;
 }
 
-/* Ohne diese Regel würde z. B. display: flex an den Karten das
-   hidden-Attribut aushebeln, und der Märkte-Filter blendet nichts aus. */
 [hidden] {
   display: none !important;
 }
 
-/* Startseite: Märkte */
-
-/* Flexbox: Filter-Buttons nebeneinander, brechen bei Platzmangel um */
 .filter-leiste {
   display: flex;
   flex-wrap: wrap;
@@ -172,14 +170,12 @@ a:hover {
   border-color: var(--accent);
 }
 
-.filter-chip[aria-pressed="true"] {
+.filter-chip[aria-pressed='true'] {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--bg);
 }
 
-/* Grid: so viele Spalten wie passen, jede mind. 14rem breit – */
-/* auf dem Handy automatisch einspaltig.  */
 .markt-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
@@ -189,8 +185,6 @@ a:hover {
   list-style: none;
 }
 
-/* Flexbox (senkrecht): margin-top: auto schiebt den Link ans Kartenende,
-   so stehen die Links aller Karten einer Zeile auf gleicher Höhe. */
 .markt-karte {
   display: flex;
   flex-direction: column;
@@ -205,7 +199,6 @@ a:hover {
   margin: 0;
 }
 
-/* Flexbox (waagrecht): Name links, Kategorie rechts */
 .markt-karte__kopf {
   display: flex;
   align-items: center;
